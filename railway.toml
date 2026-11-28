@@ -1,0 +1,9 @@
+[build]
+builder = "NIXPACKS"
+buildCommand = "pip install -e ."
+
+[deploy]
+startCommand = "uvicorn app.api:app --host 0.0.0.0 --port $PORT --app-dir src"
+healthcheckPath = "/health"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"

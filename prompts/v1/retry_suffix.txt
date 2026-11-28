@@ -1,0 +1,4 @@
+Your previous reply was not valid JSON matching the output contract.
+Reply again with ONLY a JSON object that has "summary" and "recommendations".
+Each recommendation must include id, name, rank, and explanation.
+Use only restaurant ids from the candidate list. No markdown.

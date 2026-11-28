@@ -1,0 +1,13 @@
+Rank restaurants for these preferences and return JSON only.
+
+## User preferences
+{preferences_json}
+
+## Candidate restaurants (authoritative facts)
+{candidates_json}
+
+## Instructions
+- Return at most {top_k} recommendations.
+- Use only ids from the candidate list.
+- Prefer stronger preference fit; break ties with higher rating, then lower cost_for_two when relevant.
+- If additional_preferences is null/empty, ignore soft prefs and rank on hard prefs + rating/cost.

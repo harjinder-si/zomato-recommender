@@ -1,0 +1,34 @@
+# Default application settings (overridden by environment variables).
+# See .env.example for the full env surface.
+
+dataset:
+  hf_dataset_id: ManikaSaini/zomato-restaurant-recommendation
+  cache_dir: data/cache
+
+recommendation:
+  max_candidates: 20
+  default_top_k: 5
+
+budget:
+  # cost_for_two inclusive upper bounds (see config/budget.md).
+  # Tuned from inspect_data cost_stats on the Bangalore Zomato CSV (p33≈300, p66≈500).
+  low_max: 300
+  medium_max: 500
+
+llm:
+  enabled: false
+  provider: groq
+  model: openai/gpt-oss-20b
+  base_url: https://api.groq.com/openai/v1
+  temperature: 0.3
+  max_tokens: 1024
+  timeout_seconds: 30
+
+prompt:
+  version: v1
+  templates_dir: prompts
+
+deploy:
+  # Overridden by CORS_ORIGINS / SERVE_SPA env vars (see .env.example).
+  cors_origins: http://localhost:5173,http://127.0.0.1:5173
+  serve_spa: true

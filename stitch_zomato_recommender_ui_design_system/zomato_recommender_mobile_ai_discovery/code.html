@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-low": "#1a1b21", "on-error-container": "#ffdad6", "on-secondary-fixed": "#00201c", "surface": "#111318", "surface-container-lowest": "#0c0e13", "secondary": "#44e2cd", "tertiary": "#ffb783", "on-surface-variant": "#e4bebc", "on-secondary-fixed-variant": "#005047", "on-error": "#690005", "secondary-container": "#03c6b2", "surface-container-highest": "#33353a", "on-tertiary-fixed-variant": "#713700", "primary-container": "#ff535a", "surface-dim": "#111318", "tertiary-fixed-dim": "#ffb783", "tertiary-container": "#d97722", "on-background": "#e2e2e9", "primary-fixed": "#ffdad8", "on-secondary-container": "#004d44", "primary": "#ffb3b1", "error": "#ffb4ab", "surface-bright": "#37393f", "on-primary-fixed-variant": "#92001c", "inverse-primary": "#bb162c", "secondary-fixed-dim": "#3cddc7", "on-tertiary-container": "#451f00", "on-primary": "#680011", "on-tertiary-fixed": "#301400", "outline-variant": "#5b403f", "secondary-fixed": "#62fae3", "on-primary-fixed": "#410007", "on-secondary": "#003731", "primary-fixed-dim": "#ffb3b1", "outline": "#ab8987", "background": "#111318", "on-primary-container": "#5b000e", "surface-variant": "#33353a", "inverse-surface": "#e2e2e9", "on-tertiary": "#4f2500", "surface-container-high": "#282a2f", "error-container": "#93000a", "surface-container": "#1e1f25", "inverse-on-surface": "#2e3036", "surface-tint": "#ffb3b1", "tertiary-fixed": "#ffdcc5", "on-surface": "#e2e2e9" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-sm": "0.5rem", "space-xs": "0.25rem", "space-2xl": "3rem", "margin-mobile": "1rem", "space-xl": "2rem", "gutter": "1.5rem", "space-lg": "1.5rem", "gutter-mobile": "1rem", "space-md": "1rem", "margin": "2rem" }, fontFamily: { "headline-md": ["Sora"], "body-sm": ["Inter"], "label-sm": ["Inter"], "headline-lg": ["Sora"], "code-sm": ["Inter"], "display-lg-mobile": ["Sora"], "title-sm": ["Sora"], "headline-lg-mobile": ["Sora"], "body-lg": ["Inter"], "label-md": ["Inter"], "body-md": ["Inter"], "display-lg": ["Sora"] }, fontSize: { "headline-md": ["1.25rem", { lineHeight: "1.75rem", letterSpacing: "-0.01em", fontWeight: "600" }], "body-sm": ["0.8125rem", { lineHeight: "1.25rem", letterSpacing: "0.01em", fontWeight: "400" }], "label-sm": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.04em", fontWeight: "600" }], "headline-lg": ["2rem", { lineHeight: "2.5rem", letterSpacing: "-0.02em", fontWeight: "600" }], "code-sm": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.05em", fontWeight: "500" }], "display-lg-mobile": ["2rem", { lineHeight: "2.5rem", letterSpacing: "-0.02em", fontWeight: "700" }], "title-sm": ["1rem", { lineHeight: "1.5rem", letterSpacing: "0", fontWeight: "600" }], "headline-lg-mobile": ["1.5rem", { lineHeight: "2rem", letterSpacing: "-0.01em", fontWeight: "600" }], "body-lg": ["1.125rem", { lineHeight: "1.75rem", letterSpacing: "0", fontWeight: "400" }], "label-md": ["0.875rem", { lineHeight: "1.25rem", letterSpacing: "0.02em", fontWeight: "500" }], "body-md": ["0.9375rem", { lineHeight: "1.5rem", letterSpacing: "0", fontWeight: "400" }], "display-lg": ["3rem", { lineHeight: "3.5rem", letterSpacing: "-0.03em", fontWeight: "700" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#111318;color:#e2e2e9;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen relative flex flex-col selection:bg-secondary selection:text-surface"><div class="fixed inset-x-0 top-0 h-64 pointer-events-none z-0 bg-[radial-gradient(ellipse_at_top,_rgba(255,83,90,0.06)_0%,_rgba(68,226,205,0.03)_50%,_transparent_80%)]"></div><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><div class="flex items-baseline gap-space-xs"><span class="font-display-lg-mobile text-headline-lg-mobile font-bold tracking-tight text-primary-container italic lowercase">zomato</span><span class="font-code-sm text-code-sm uppercase px-space-xs py-0.5 rounded bg-surface-container-highest text-secondary tracking-wider font-semibold">RECOMMENDER</span></div></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high"><span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#44e2cd] animate-pulse"></span><span class="font-label-sm text-label-sm text-secondary tracking-normal">AI Active</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-20 px-gutter-mobile bg-surface z-10"><div class="flex flex-col w-full pb-8">
+<!-- Atmospheric Vector Glow Underlay -->
+<div class="relative w-full overflow-hidden rounded-3xl bg-surface-container-low p-4 sm:p-5 mb-5 shadow-xl">
+<div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-primary-container/10 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-8 -left-8 w-40 h-40 rounded-full bg-secondary/10 blur-2xl pointer-events-none"></div>
+<!-- Mobile Eyebrow & Hero Header -->
+<div class="relative z-10 flex flex-col gap-2">
+<div class="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-surface-container-high text-secondary">
+<span class="material-symbols-outlined text-[14px]">psychology</span>
+<span class="font-code-sm text-code-sm uppercase tracking-wider font-semibold">AI Gastronomy Intelligence</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight font-bold">
+        Bangalore's Finest Dining, <span class="text-secondary">Ranked by AI</span>
+</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">
+        Hard filters strictly match real dataset venues first; LLM re-ranks top matches.
+      </p>
+</div>
+</div>
+<!-- Mobile Preference Form Card -->
+<section class="flex flex-col bg-surface-container-low rounded-xl p-4 mb-5 shadow-lg relative overflow-hidden">
+<div class="flex items-center justify-between mb-3.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">tune</span>
+<h2 class="font-title-sm text-title-sm text-on-surface font-semibold">Active Query Parameters</h2>
+</div>
+<span class="font-code-sm text-code-sm text-secondary px-2 py-0.5 rounded-full bg-surface-container-high font-medium">Auto-Synced</span>
+</div>
+<!-- Parameter Inputs Stack -->
+<div class="flex flex-col gap-3">
+<!-- Location Input -->
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">near_me</span> Location
+        </label>
+<div class="flex items-center justify-between h-11 px-3 rounded-lg bg-surface-container-high text-on-surface">
+<span class="font-body-sm text-body-sm font-medium truncate">Bangalore (Indiranagar / Koramangala)</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Cuisine & Min Rating Row -->
+<div class="grid grid-cols-2 gap-2.5">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">restaurant_menu</span> Cuisine
+          </label>
+<div class="flex items-center justify-between h-11 px-3 rounded-lg bg-surface-container-high text-on-surface">
+<span class="font-body-sm text-body-sm font-medium">Italian</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">check</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">star</span> Min Rating
+          </label>
+<div class="flex items-center justify-between h-11 px-3 rounded-lg bg-surface-container-high text-on-surface">
+<span class="font-body-sm text-body-sm font-medium">4.0+ Stars</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+</div>
+</div>
+</div>
+<!-- Budget Band -->
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">payments</span> Budget Tier
+        </label>
+<div class="flex items-center justify-between h-11 px-3 rounded-lg bg-surface-container-high text-on-surface">
+<span class="font-body-sm text-body-sm font-medium">Medium (₹800 - ₹1,800 for two)</span>
+<span class="font-code-sm text-code-sm text-secondary bg-surface-container-lowest px-1.5 py-0.5 rounded">₹₹</span>
+</div>
+</div>
+<!-- Additional Context Chips Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bubble_chart</span> Additional Preferences
+        </label>
+<div class="p-2.5 rounded-lg bg-surface-container-high flex flex-wrap gap-1.5 items-center">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low text-secondary font-label-sm text-label-sm">
+            family-friendly
+            <span class="material-symbols-outlined text-[13px] text-on-surface-variant">close</span>
+</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low text-secondary font-label-sm text-label-sm">
+            quiet seating
+            <span class="material-symbols-outlined text-[13px] text-on-surface-variant">close</span>
+</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low text-secondary font-label-sm text-label-sm">
+            good pasta
+            <span class="material-symbols-outlined text-[13px] text-on-surface-variant">close</span>
+</span>
+</div>
+</div>
+</div>
+<!-- Filter Rule Callout Note -->
+<div class="mt-3 flex items-start gap-2 bg-surface-container-lowest px-3 py-2 rounded-lg">
+<span class="material-symbols-outlined text-secondary text-[16px] mt-0.5 shrink-0">bolt</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+        Hard filters prune database first; AI ranks verified matches.
+      </p>
+</div>
+<!-- Primary Action Button -->
+<button class="mt-4 w-full h-12 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold flex items-center justify-center gap-2 shadow-lg hover:brightness-110 active:scale-[0.98] transition-all" id="reRankBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<span>Get Recommendations</span>
+</button>
+</section>
+<!-- Interactive State Deck Pills (Horizontal Rail) -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-3">
+<button class="state-pill shrink-0 px-3 py-1.5 rounded-full font-label-sm text-label-sm flex items-center gap-1.5 bg-secondary text-surface shadow-sm font-bold" data-state-switch="ai-ranked" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-surface"></span>
+      Active: AI Ranked
+    </button>
+<button class="state-pill shrink-0 px-3 py-1.5 rounded-full font-label-sm text-label-sm flex items-center gap-1.5 bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-state-switch="fallback" type="button">
+<span class="material-symbols-outlined text-[14px]">sort</span>
+      Fallback Mode
+    </button>
+<button class="state-pill shrink-0 px-3 py-1.5 rounded-full font-label-sm text-label-sm flex items-center gap-1.5 bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-state-switch="skeleton" type="button">
+<span class="material-symbols-outlined text-[14px]">hourglass_top</span>
+      Loading Skeleton
+    </button>
+<button class="state-pill shrink-0 px-3 py-1.5 rounded-full font-label-sm text-label-sm flex items-center gap-1.5 bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-state-switch="empty" type="button">
+<span class="material-symbols-outlined text-[14px]">search_off</span>
+      Empty State
+    </button>
+<button class="state-pill shrink-0 px-3 py-1.5 rounded-full font-label-sm text-label-sm flex items-center gap-1.5 bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-state-switch="error" type="button">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+      Error State
+    </button>
+</div>
+<!-- Dynamic Content Area -->
+<div class="flex flex-col gap-4" id="deckContent">
+<!-- SUCCESS: AI MODE -->
+<div class="flex flex-col gap-3" id="state-ai-ranked">
+<!-- Section Header & Mode Badge -->
+<div class="flex items-center justify-between">
+<div class="flex items-baseline gap-2">
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">Top 3 Recommendations</h3>
+</div>
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-secondary">
+<span class="material-symbols-outlined text-[14px]">arrow_back_ios_new</span>
+<span class="font-code-sm text-code-sm font-semibold tracking-wide">Ranked by AI</span>
+</div>
+</div>
+<!-- AI Summary Banner -->
+<div class="flex items-start gap-2.5 p-3 rounded-lg bg-surface-container-low shadow-sm">
+<div class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-secondary text-[16px]">insights</span>
+</div>
+<div class="flex flex-col">
+<span class="font-code-sm text-code-sm text-secondary uppercase font-semibold">LLM Curation Thesis</span>
+<p class="font-body-sm text-body-sm text-on-surface leading-snug mt-0.5">
+            Strong medium-budget Italian picks in Bangalore with high ratings and family-friendly vibes.
+          </p>
+</div>
+</div>
+<!-- Card 1: Truffles -->
+<article class="flex flex-col bg-surface-container-low rounded-xl overflow-hidden shadow-md">
+<div class="relative h-44 w-full bg-cover bg-center" data-alt="A warm, dimly lit table at an Italian-Continental cafe with artisan thin-crust pasta bowls, handcrafted mocktails, vibrant modern urban dining vibe in Bangalore, cinematic dark contrast" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCAG6540sMOzrVCY1Ar0pHFRq4TFQeG0OzTUc2rpL-UhsDc_z0VIyYX75oPsW7bK-gldu3-IhWIe2UJb6gH5ZEwCZ0_mpMIkdNGYTYfFe7Bx5X2L5pFs6okYfzqzz3vosdlpdWdVrr7DZn_nKafrSWYpMBUKo8wbpcgmb0FrLwyJvVylPOdqvOi4ySOYadopWByfe0sBO2chT83K-YbuM6wGKgnSD_FWlg1u3IcAtY')">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/30 to-transparent"></div>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+<span class="w-6 h-6 rounded-full bg-surface-container-lowest text-on-surface font-code-sm text-code-sm flex items-center justify-center font-bold">#1</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest/90 text-on-surface font-code-sm text-code-sm backdrop-blur-md">98.4% Match</span>
+</div>
+<div class="absolute top-2.5 right-2.5 flex items-center gap-1 px-2 py-0.5 rounded-md bg-secondary text-on-secondary-fixed font-code-sm text-code-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span>4.5</span>
+</div>
+</div>
+<div class="p-3.5 flex flex-col gap-2.5 -mt-3 relative z-10">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface font-bold">Truffles</h4>
+<div class="flex items-center gap-2 mt-0.5 text-on-surface-variant font-body-sm text-body-sm">
+<span>Italian, Continental</span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant"></span>
+<span class="text-on-surface font-medium">₹1,200 for two</span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant"></span>
+<span>1.8 km</span>
+</div>
+</div>
+<!-- AI Rationale Block -->
+<div class="p-2.5 rounded-lg bg-surface-container-high flex flex-col gap-1">
+<div class="flex items-center gap-1 text-secondary font-code-sm text-code-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">psychology_alt</span>
+<span>AI Rationale</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+              Fits your Italian + family-friendly ask with strong ratings in budget. Known for consistent handmade crusts and quick service.
+            </p>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 h-10 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold flex items-center justify-center gap-1 active:scale-[0.98] transition-all" type="button">
+<span>View Menu</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2: Toscano -->
+<article class="flex flex-col bg-surface-container-low rounded-xl overflow-hidden shadow-md">
+<div class="relative h-44 w-full bg-cover bg-center" data-alt="Rustic Italian wine bar trattoria with wood-fired sourdough pizza, wine glasses gleaming in ambient warm candlelight, comfortable cushioned family booths, cozy Bangalore interior style" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAZZl92qqfmhvdo62HeaX06ZSJfbSDFW4Co7lepk2ykn_7P7j43okuzMEsYKymavTh7Dk2sVpYmjKF3kgbltxhofyQqGfXQSPnva61gSBoT969nuECLfthkNCXvDHmvjCLcns-r_BiloaqU3JOfP8w_R5JnkA8OskkbD3BMNCtTZf5tYuetm2SGDDpf19Xu-uFXH7251mpCV07XxfBc1UjCebLmrIOud1Fb3gsi36M')">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/30 to-transparent"></div>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+<span class="w-6 h-6 rounded-full bg-surface-container-lowest text-on-surface font-code-sm text-code-sm flex items-center justify-center font-bold">#2</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest/90 text-on-surface font-code-sm text-code-sm backdrop-blur-md">95.1% Match</span>
+</div>
+<div class="absolute top-2.5 right-2.5 flex items-center gap-1 px-2 py-0.5 rounded-md bg-secondary text-on-secondary-fixed font-code-sm text-code-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span>4.4</span>
+</div>
+</div>
+<div class="p-3.5 flex flex-col gap-2.5 -mt-3 relative z-10">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface font-bold">Toscano</h4>
+<div class="flex items-center gap-2 mt-0.5 text-on-surface-variant font-body-sm text-body-sm">
+<span>Italian, Wine Bar</span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant"></span>
+<span class="text-on-surface font-medium">₹1,800 for two</span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant"></span>
+<span>2.4 km</span>
+</div>
+</div>
+<!-- AI Rationale Block -->
+<div class="p-2.5 rounded-lg bg-surface-container-high flex flex-col gap-1">
+<div class="flex items-center gap-1 text-secondary font-code-sm text-code-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">psychology_alt</span>
+<span>AI Rationale</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+              Reliable Italian spot matching location and rating bar. Offers authentic wood-fired pizzas and relaxed family seating.
+            </p>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 h-10 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold flex items-center justify-center gap-1 active:scale-[0.98] transition-all" type="button">
+<span>View Menu</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 3: Glen's Bakehouse -->
+<article class="flex flex-col bg-surface-container-low rounded-xl overflow-hidden shadow-md">
+<div class="relative h-44 w-full bg-cover bg-center" data-alt="Charming colonial bungalow garden cafe in Indiranagar Bangalore, lush green foliage over wooden tables serving freshly baked sourdough pizza and signature cakes under fairy lights" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDFWmoyP6L8v3mbtNp1xVgTL3OTM6RwnBDGhBegQq4tDYPIavt71ZU8LQPytjdC85uZV6Yy4HjqTq7i-bPTYG4CLX8bnDEixO-oKVqySQDMwHMnL3eq0qnyJQ8bl2zMJv1ApTCkBxKbJnRnkwHb0UP-UwTY-NF18-nizmClBBT7H5E0xVIwU6KfzX9spdCzQFjxAYoPQRdV7UZkxsudrMSJbfG0qqltWRcit5PAmIU')">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/30 to-transparent"></div>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+<span class="w-6 h-6 rounded-full bg-surface-container-lowest text-on-surface font-code-sm text-code-sm flex items-center justify-center font-bold">#3</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest/90 text-on-surface font-code-sm text-code-sm backdrop-blur-md">91.8% Match</span>
+</div>
+<div class="absolute top-2.5 right-2.5 flex items-center gap-1 px-2 py-0.5 rounded-md bg-secondary text-on-secondary-fixed font-code-sm text-code-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[13px]">star</span>
+<span>4.3</span>
+</div>
+</div>
+<div class="p-3.5 flex flex-col gap-2.5 -mt-3 relative z-10">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface font-bold">Glen's Bakehouse</h4>
+<div class="flex items-center gap-2 mt-0.5 text-on-surface-variant font-body-sm text-body-sm">
+<span>Bakery, Desserts</span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant"></span>
+<span class="text-on-surface font-medium">₹800 for two</span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant"></span>
+<span>0.9 km</span>
+</div>
+</div>
+<!-- AI Rationale Block -->
+<div class="p-2.5 rounded-lg bg-surface-container-high flex flex-col gap-1">
+<div class="flex items-center gap-1 text-secondary font-code-sm text-code-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">psychology_alt</span>
+<span>AI Rationale</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+              Lighter spend option if you want a casual stop nearby. Renowned sourdough pizzas in a leafy setting.
+            </p>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 h-10 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold flex items-center justify-center gap-1 active:scale-[0.98] transition-all" type="button">
+<span>View Menu</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- SKELETON STATE (Hidden by default) -->
+<div class="hidden flex-col gap-4 animate-pulse" id="state-skeleton">
+<div class="h-6 w-48 rounded bg-surface-container-high"></div>
+<div class="h-16 w-full rounded-lg bg-surface-container-low"></div>
+<div class="flex flex-col gap-3">
+<div class="h-44 w-full rounded-xl bg-surface-container-low"></div>
+<div class="h-4 w-3/4 rounded bg-surface-container-high"></div>
+<div class="h-16 w-full rounded-lg bg-surface-container-low"></div>
+</div>
+</div>
+<!-- FALLBACK STATE (Hidden by default) -->
+<div class="hidden flex-col gap-3" id="state-fallback">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">Filtered Venues</h3>
+<span class="font-code-sm text-code-sm text-tertiary px-2.5 py-1 rounded-full bg-surface-container-high">Sorted by Rating</span>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">swap_vert</span>
+<span>LLM re-ranking bypassed; displaying raw deterministic database sorting.</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low flex justify-between items-center">
+<div>
+<div class="font-title-sm text-title-sm text-on-surface font-bold">Chianti Italian</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Indiranagar · ★ 4.7 · ₹2,000 for two</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-sm text-label-sm">View</button>
+</div>
+</div>
+<!-- EMPTY STATE (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center p-8 rounded-2xl bg-surface-container-low text-center" id="state-empty">
+<div class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center mb-3 text-secondary">
+<span class="material-symbols-outlined text-[28px]">ramen_dining</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">No Exact Matches</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 mb-4 max-w-xs">
+        Dataset prune yielded 0 records with strict budget &amp; location constraints.
+      </p>
+<div class="flex flex-wrap gap-2 justify-center">
+<button class="px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">Expand to ₹2,500</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">Include Whitefield</button>
+</div>
+</div>
+<!-- ERROR STATE (Hidden by default) -->
+<div class="hidden flex-col p-4 rounded-xl bg-error-container text-on-error-container gap-2.5" id="state-error">
+<div class="flex items-center gap-2 font-title-sm text-title-sm font-bold">
+<span class="material-symbols-outlined text-[20px]">cloud_off</span>
+<span>Vector Inference Timeout</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-error-container/90">
+        The embedding server failed to return similarity rankings within 800ms. Database fallback is ready.
+      </p>
+<button class="self-start mt-1 px-3 py-1.5 rounded-lg bg-on-error-container text-error-container font-label-sm text-label-sm font-semibold">
+        Retry Vector Search
+      </button>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const pills = document.querySelectorAll('[data-state-switch]');
+    const states = ['ai-ranked', 'fallback', 'skeleton', 'empty', 'error'];
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const target = pill.getAttribute('data-state-switch');
+        
+        // Update pill active styles
+        pills.forEach(p => {
+          p.className = 'state-pill shrink-0 px-3 py-1.5 rounded-full font-label-sm text-label-sm flex items-center gap-1.5 bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors';
+        });
+        pill.className = 'state-pill shrink-0 px-3 py-1.5 rounded-full font-label-sm text-label-sm flex items-center gap-1.5 bg-secondary text-surface shadow-sm font-bold transition-all';
+
+        // Toggle visibility of states
+        states.forEach(s => {
+          const el = document.getElementById('state-' + s);
+          if (el) {
+            if (s === target) {
+              el.classList.remove('hidden');
+              el.classList.add('flex');
+            } else {
+              el.classList.add('hidden');
+              el.classList.remove('flex');
+            }
+          }
+        });
+      });
+    });
+
+    const reRankBtn = document.getElementById('reRankBtn');
+    if (reRankBtn) {
+      reRankBtn.addEventListener('click', () => {
+        reRankBtn.classList.add('animate-pulse');
+        setTimeout(() => {
+          reRankBtn.classList.remove('animate-pulse');
+        }, 600);
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.5)]" data-active-classes="text-secondary"><div class="flex justify-between items-center h-12 px-gutter-mobile bg-surface-container-lowest/80"><div class="flex items-center gap-1.5 text-on-surface-variant font-code-sm text-code-sm"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span class="tracking-wide">GPT-4o • Vector Rerank</span></div><div class="text-on-surface-variant font-code-sm text-code-sm tracking-wide"><span>Dataset: <span class="text-on-surface font-semibold">28.4k Nodes</span></span></div></div><div class="flex justify-around items-center h-16 px-space-sm"><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant transition-colors hover:text-on-surface" data-path="curated-feed" href="#"><span class="material-symbols-outlined text-[22px]">auto_awesome</span><span class="font-label-sm text-label-sm mt-0.5">Curated</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] transition-colors text-secondary" data-path="ai-search" href="#"><span class="material-symbols-outlined text-[22px]">manage_search</span><span class="font-label-sm text-label-sm mt-0.5">Prompt</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant transition-colors hover:text-on-surface" data-path="radar-map" href="#"><span class="material-symbols-outlined text-[22px]">explore</span><span class="font-label-sm text-label-sm mt-0.5">Radar</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant transition-colors hover:text-on-surface" data-path="saved-spots" href="#"><span class="material-symbols-outlined text-[22px]">bookmarks</span><span class="font-label-sm text-label-sm mt-0.5">Saved</span></a></div></nav></body></html>

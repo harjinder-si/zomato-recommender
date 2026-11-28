@@ -1,0 +1,27 @@
+.git
+.venv
+venv
+env
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+.idea
+.vscode
+
+web/node_modules
+web/dist
+
+# Keep processed catalog; exclude heavy raw / HF downloads
+data/cache/huggingface
+data/cache/*.csv
+data/*.parquet
+data/*.arrow
+data/*.csv
+
+.env
+.env.local
+*.pem

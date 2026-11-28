@@ -1,0 +1,45 @@
+# Environment & secrets
+.env
+.env.local
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Frontend (Vite)
+web/node_modules/
+web/dist/
+
+# Test / type / lint caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Dataset cache (local downloads) — keep processed catalog for Railway deploys
+data/cache/*
+!data/cache/restaurants.jsonl
+!data/cache/restaurants.meta.json
+data/*.parquet
+data/*.arrow
+data/*.csv
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/

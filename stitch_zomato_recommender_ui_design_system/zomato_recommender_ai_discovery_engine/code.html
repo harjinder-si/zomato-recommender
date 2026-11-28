@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-low": "#1a1b21", "on-error-container": "#ffdad6", "on-secondary-fixed": "#00201c", "surface": "#111318", "surface-container-lowest": "#0c0e13", "secondary": "#44e2cd", "tertiary": "#ffb783", "on-surface-variant": "#e4bebc", "on-secondary-fixed-variant": "#005047", "on-error": "#690005", "secondary-container": "#03c6b2", "surface-container-highest": "#33353a", "on-tertiary-fixed-variant": "#713700", "primary-container": "#ff535a", "surface-dim": "#111318", "tertiary-fixed-dim": "#ffb783", "tertiary-container": "#d97722", "on-background": "#e2e2e9", "primary-fixed": "#ffdad8", "on-secondary-container": "#004d44", "primary": "#ffb3b1", "error": "#ffb4ab", "surface-bright": "#37393f", "on-primary-fixed-variant": "#92001c", "inverse-primary": "#bb162c", "secondary-fixed-dim": "#3cddc7", "on-tertiary-container": "#451f00", "on-primary": "#680011", "on-tertiary-fixed": "#301400", "outline-variant": "#5b403f", "secondary-fixed": "#62fae3", "on-primary-fixed": "#410007", "on-secondary": "#003731", "primary-fixed-dim": "#ffb3b1", "outline": "#ab8987", "background": "#111318", "on-primary-container": "#5b000e", "surface-variant": "#33353a", "inverse-surface": "#e2e2e9", "on-tertiary": "#4f2500", "surface-container-high": "#282a2f", "error-container": "#93000a", "surface-container": "#1e1f25", "inverse-on-surface": "#2e3036", "surface-tint": "#ffb3b1", "tertiary-fixed": "#ffdcc5", "on-surface": "#e2e2e9" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "space-xs": "0.25rem", "space-2xl": "3rem", "margin-mobile": "1rem", "space-xl": "2rem", "gutter": "1.5rem", "space-lg": "1.5rem", "gutter-mobile": "1rem", "space-md": "1rem", "margin": "2rem" }, "fontFamily": { "headline-md": ["Sora"], "body-sm": ["Inter"], "label-sm": ["Inter"], "headline-lg": ["Sora"], "code-sm": ["Inter"], "display-lg-mobile": ["Sora"], "title-sm": ["Sora"], "headline-lg-mobile": ["Sora"], "body-lg": ["Inter"], "label-md": ["Inter"], "body-md": ["Inter"], "display-lg": ["Sora"] }, "fontSize": { "headline-md": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-sm": ["0.8125rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "400" }], "label-sm": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.04em", "fontWeight": "600" }], "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "600" }], "code-sm": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "500" }], "display-lg-mobile": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "title-sm": ["1rem", { "lineHeight": "1.5rem", "letterSpacing": "0", "fontWeight": "600" }], "headline-lg-mobile": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "letterSpacing": "0", "fontWeight": "400" }], "label-md": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.02em", "fontWeight": "500" }], "body-md": ["0.9375rem", { "lineHeight": "1.5rem", "letterSpacing": "0", "fontWeight": "400" }], "display-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.03em", "fontWeight": "700" }] } } } };</script></head><body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md min-h-screen flex flex-col relative selection:bg-secondary-container selection:text-on-secondary-container"><div class="pointer-events-none fixed inset-0 z-0 overflow-hidden"><div class="absolute -top-[10%] -left-[10%] w-[50vw] h-[50vw] max-w-[640px] max-h-[640px] rounded-full bg-primary-container/5 blur-[120px]"></div><div class="absolute -top-[10%] -right-[10%] w-[50vw] h-[50vw] max-w-[640px] max-h-[640px] rounded-full bg-secondary/5 blur-[120px]"></div></div><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-16 max-w-7xl mx-auto px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm sm:gap-space-md shrink-0"><div class="flex items-center gap-space-xs"><span class="font-headline-md text-headline-md tracking-tight font-bold text-primary-container lowercase">zomato</span><div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-high"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span class="font-code-sm text-code-sm uppercase tracking-wider text-secondary">RECOMMENDER</span></div></div></div><div class="hidden md:flex items-center"><div class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.2)]"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span></span><span class="font-code-sm text-code-sm text-on-surface">AI Active: Llama 3 / Mistral</span></div></div><div class="flex items-center gap-space-md"><nav class="hidden lg:flex items-center gap-space-md" data-active-classes="text-on-surface font-label-md"><a aria-current="page" class="transition-colors text-on-surface font-label-md" data-path="discovery-engine" href="#">Discovery Engine</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="curated-collections" href="#">Collections</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="dataset-methodology" href="#">Methodology</a></nav><div class="h-4 w-px bg-surface-container-highest hidden lg:block"></div><a class="hidden sm:flex items-center gap-1.5 font-code-sm text-code-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="dataset-methodology" href="#"><span class="material-symbols-outlined text-[16px]">dataset</span><span>Bangalore 2024</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative z-10 w-full pt-16 flex-1"><div class="max-w-[980px] mx-auto px-4 sm:px-8 py-8 w-full"><div class="flex flex-col w-full">
+<!-- Interactive State Bar / Testing Deck -->
+<div class="w-full mb-space-lg">
+<div class="bg-surface-container-high rounded-lg p-1.5 flex flex-wrap items-center justify-between gap-2 shadow-md">
+<div class="flex items-center gap-1.5 px-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">tune</span>
+<span class="font-code-sm text-code-sm text-on-surface uppercase tracking-wider">Demo State Deck:</span>
+</div>
+<div class="flex items-center gap-1 overflow-x-auto py-0.5">
+<button class="state-pill px-3 py-1 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm transition-all duration-150 flex items-center gap-1 shadow-sm" id="btn-state-ai" onclick="switchState('ai')">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+          AI Ranked (Active)
+        </button>
+<button class="state-pill px-3 py-1 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface transition-all duration-150 flex items-center gap-1" id="btn-state-fallback" onclick="switchState('fallback')">
+<span class="material-symbols-outlined text-[14px]">sort</span>
+          Fallback Mode
+        </button>
+<button class="state-pill px-3 py-1 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface transition-all duration-150 flex items-center gap-1" id="btn-state-loading" onclick="switchState('loading')">
+<span class="material-symbols-outlined text-[14px] animate-spin">progress_activity</span>
+          Loading State
+        </button>
+<button class="state-pill px-3 py-1 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface transition-all duration-150 flex items-center gap-1" id="btn-state-empty" onclick="switchState('empty')">
+<span class="material-symbols-outlined text-[14px]">search_off</span>
+          Empty State
+        </button>
+<button class="state-pill px-3 py-1 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface transition-all duration-150 flex items-center gap-1" id="btn-state-error" onclick="switchState('error')">
+<span class="material-symbols-outlined text-[14px]">error_outline</span>
+          Error State
+        </button>
+</div>
+</div>
+</div>
+<!-- Hero Header -->
+<section class="relative w-full mb-space-xl">
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-container-high mb-3">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-primary">DATASET-BACKED GASTRONOMY INTELLIGENCE</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-background tracking-tight max-w-3xl mb-3">
+      Find Bangalore’s finest restaurants, curated &amp; ranked by AI
+    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+      Hard filters strictly prune 12,000+ real venues first; language models synthesize ambiance, reviews, and value to rank top matches.
+    </p>
+<!-- Tactical metrics strip -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm mt-space-md pt-space-md bg-surface-container-lowest/60 rounded-xl p-space-md">
+<div class="flex flex-col">
+<span class="font-code-sm text-code-sm text-secondary">12,840</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Venues Indexed</span>
+</div>
+<div class="flex flex-col">
+<span class="font-code-sm text-code-sm text-primary">2.1M+</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Review Snippets</span>
+</div>
+<div class="flex flex-col">
+<span class="font-code-sm text-code-sm text-tertiary">38ms</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Hard Filter Latency</span>
+</div>
+<div class="flex flex-col">
+<span class="font-code-sm text-code-sm text-secondary-fixed">Llama-3-70B</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Semantic Reranker</span>
+</div>
+</div>
+</section>
+<!-- Preference Form -->
+<section class="w-full bg-surface-container-low rounded-xl p-space-md sm:p-space-lg shadow-xl mb-space-2xl">
+<div class="flex items-center justify-between gap-space-sm mb-space-md pb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-[20px]">filter_alt</span>
+<h2 class="font-title-sm text-title-sm text-on-surface font-semibold tracking-wide">Discovery Constraints &amp; Directives</h2>
+</div>
+<span class="font-code-sm text-code-sm text-secondary bg-surface-container px-2 py-0.5 rounded">Filter Phase: Pre-execution</span>
+</div>
+<form class="space-y-space-md" id="discovery-form" onsubmit="event.preventDefault(); switchState('loading'); setTimeout(() =&gt; switchState('ai'), 1100);">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+<!-- Location -->
+<div class="md:span-4 flex flex-col gap-1.5 md:col-span-4">
+<label class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">pin_drop</span>
+            Location / Micro-market
+          </label>
+<div class="relative">
+<select class="w-full h-12 bg-surface-container text-on-surface font-body-md text-body-md rounded-lg px-3.5 pr-9 appearance-none outline-none focus:outline-none focus:ring-2 focus:ring-secondary/50 transition-all cursor-pointer">
+<option selected="">Bangalore (Indiranagar / Koramangala)</option>
+<option>Bangalore (Lavelle Road / Ashok Nagar)</option>
+<option>Bangalore (HSR Layout / Bellandur)</option>
+<option>Bangalore (Whitefield / ITPL)</option>
+<option>Bangalore (Malleshwaram / Sadashivanagar)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Cuisine -->
+<div class="md:span-4 flex flex-col gap-1.5 md:col-span-4">
+<label class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-tertiary">restaurant_menu</span>
+            Cuisine Specialization
+          </label>
+<div class="relative">
+<input class="w-full h-12 bg-surface-container text-on-surface font-body-md text-body-md rounded-lg px-3.5 outline-none focus:ring-2 focus:ring-secondary/50 transition-all" placeholder="e.g. Italian, Coastal, Japanese" type="text" value="Italian"/>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-on-surface-variant text-[18px]">ramen_dining</span>
+</div>
+</div>
+<!-- Budget -->
+<div class="md:span-4 flex flex-col gap-1.5 md:col-span-4">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary">payments</span>
+              Budget Tier
+            </label>
+<span class="font-code-sm text-code-sm text-secondary">Comfortable casual dining</span>
+</div>
+<div class="relative">
+<select class="w-full h-12 bg-surface-container text-on-surface font-body-md text-body-md rounded-lg px-3.5 pr-9 appearance-none outline-none focus:ring-2 focus:ring-secondary/50 transition-all cursor-pointer">
+<option>Value (Under ₹800 for two)</option>
+<option selected="">Medium (₹800 - ₹1,800 for two)</option>
+<option>Premium (₹1,800 - ₹3,500 for two)</option>
+<option>Luxury (₹3,500+ for two)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Min Rating -->
+<div class="md:span-4 flex flex-col gap-1.5 md:col-span-4">
+<label class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-tertiary">star</span>
+            Minimum Zomato Rating
+          </label>
+<div class="relative">
+<select class="w-full h-12 bg-surface-container text-on-surface font-body-md text-body-md rounded-lg px-3.5 pr-9 appearance-none outline-none focus:ring-2 focus:ring-secondary/50 transition-all cursor-pointer">
+<option>3.8+ (Acceptable standard)</option>
+<option selected="">4.0+ (Highly rated)</option>
+<option>4.3+ (Bangalore elite picks)</option>
+<option>4.6+ (Critically acclaimed)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Results count -->
+<div class="md:span-4 flex flex-col gap-1.5 md:col-span-4">
+<label class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">format_list_numbered</span>
+            Top Matches Window
+          </label>
+<div class="relative">
+<select class="w-full h-12 bg-surface-container text-on-surface font-body-md text-body-md rounded-lg px-3.5 pr-9 appearance-none outline-none focus:ring-2 focus:ring-secondary/50 transition-all cursor-pointer">
+<option selected="">3 top picks (Focused synthesis)</option>
+<option>5 picks (Comparative shortlist)</option>
+<option>10 picks (Deep dive explorer)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Additional Preferences (semantic) -->
+<div class="md:span-12 flex flex-col gap-1.5 md:col-span-12">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">psychology</span>
+              Semantic Context Prompt (Ambiance, Vibe, Specific Dishes)
+            </label>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Llama-3 semantic parsing</span>
+</div>
+<div class="relative">
+<input class="w-full h-12 bg-surface-container text-on-surface font-body-md text-body-md rounded-lg px-3.5 pr-10 outline-none focus:ring-2 focus:ring-secondary/50 transition-all" placeholder="e.g. cozy for first date, craft beer on tap, dog friendly outdoor patio" type="text" value="family-friendly, quiet seating, good pasta &amp; tiramisu"/>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-secondary text-[20px]">temp_preferences_custom</span>
+</div>
+</div>
+</div>
+<!-- Action & Hint Footnote -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md pt-space-xs">
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary shrink-0">bolt</span>
+<span><strong class="text-on-surface font-medium">Hard filters prune the dataset first;</strong> AI only semantic-ranks within verified matches.</span>
+</p>
+<button class="w-full sm:w-auto px-6 h-12 bg-primary-container hover:bg-inverse-primary text-on-surface font-label-md text-label-md rounded-lg transition-colors flex items-center justify-center gap-2 shadow-lg shrink-0 cursor-pointer active:scale-95 duration-150" type="submit">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<span>Get Recommendations</span>
+</button>
+</div>
+</form>
+</section>
+<!-- STATE 1: AI Ranked Success Section -->
+<section class="w-full flex flex-col transition-opacity duration-300" id="state-ai">
+<!-- Results Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-space-md">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h2 class="font-headline-md text-headline-md text-on-background">Top Recommendations for Bangalore</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-2">
+<span>Found <strong class="text-on-surface font-medium">18 strict matches</strong></span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant"></span>
+<span>Showing top 3 ranked</span>
+</p>
+</div>
+<!-- AI Mode Badge -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high shadow-sm self-start sm:self-auto">
+<span class="material-symbols-outlined text-[16px] text-secondary animate-pulse">auto_awesome</span>
+<span class="font-code-sm text-code-sm text-secondary font-medium tracking-wide">Ranked by AI</span>
+</div>
+</div>
+<!-- AI Summary Banner -->
+<div class="w-full bg-surface-container-low rounded-xl p-space-md mb-space-lg relative overflow-hidden shadow-md">
+<div class="absolute -right-8 -bottom-8 w-32 h-32 bg-secondary/5 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-start gap-space-sm relative z-10">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 mt-0.5 text-secondary">
+<span class="material-symbols-outlined text-[20px]">insights</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-secondary font-medium">Reranker Synthesis</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">· Temperature 0.2</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            Strong medium-budget Italian picks in Bangalore with high ratings and family-friendly vibes, prioritizing quality handmade pastas and comfortable dining environments.
+          </p>
+</div>
+</div>
+</div>
+<!-- Recommendations Grid (3 Cards) -->
+<div class="grid grid-cols-1 gap-space-lg">
+<!-- Restaurant Card 1 -->
+<article class="bg-surface-container-low rounded-xl p-space-md sm:p-space-lg shadow-xl hover:shadow-2xl transition-all duration-200 group">
+<div class="flex flex-col sm:flex-row gap-space-md">
+<!-- Food Image Placeholder -->
+<div class="w-full sm:w-52 h-44 sm:h-auto rounded-lg overflow-hidden shrink-0 relative bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Artisanal freshly prepared pasta with rich creamy bolognese in a cozy rustic Bangalore restaurant with warm low ambient pendant lighting and modern moody dining room atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt-b7MScaSdi9y75R2AiZTmohTKKNozIb0zB4MQlLnIOKUekf_GQI29Ps-rcu-CXYtcsygzMlvsIf2WP6SiBxhOxQg6ucGUbrXSCUgD0l0pcx30Eoqc6kThsi1FathWRbTM6tgm9RQJOiUkAXZpZkAfC3h6RCDr6ldgvmNvJ1wy8QWo-oJybLVQko_uqBBWwXHASqvt8Nu1TDZjzbmhFAugE45fAXiAH1Wv5mKAsQ"/>
+<div class="absolute top-2 left-2 bg-surface-container-lowest/90 backdrop-blur-md px-2 py-0.5 rounded text-secondary font-code-sm text-code-sm font-bold">
+              #1 Pick
+            </div>
+</div>
+<!-- Content Column -->
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-1.5">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background group-hover:text-primary transition-colors">Truffles</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">location_on</span>
+                      Koramangala 5th Block
+                    </span>
+<span class="text-on-surface-variant text-xs">·</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">₹1,200 for two</span>
+</div>
+</div>
+<!-- Rating Pill -->
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-highest shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-headline-md text-title-sm text-on-surface font-bold">4.5</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">(14.2k)</span>
+</div>
+</div>
+<!-- Tags -->
+<div class="flex flex-wrap items-center gap-1.5 my-space-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Italian</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Continental</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Burgers</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-code-sm text-code-sm text-secondary">✓ Verified Authentic</span>
+</div>
+<!-- AI Rationale Container -->
+<div class="bg-surface-container rounded-lg p-space-sm sm:p-space-md mb-space-sm relative">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">psychology</span>
+<div class="flex-1">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-secondary font-medium block mb-0.5">Semantic Match Justification</span>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+                      Fits your Italian + family-friendly ask with strong ratings in budget. Known for consistent handmade crusts, quick service, and welcoming atmosphere.
+                    </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Details & CTAs -->
+<div class="flex items-center justify-between gap-space-md pt-space-xs mt-auto">
+<div class="hidden sm:flex items-center gap-3 font-code-sm text-code-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Indoor Seating</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Highchairs Available</span>
+</div>
+<div class="flex items-center gap-2 ml-auto w-full sm:w-auto">
+<a class="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors flex items-center justify-center gap-1.5" href="#">
+<span>View Zomato Menu</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Restaurant Card 2 -->
+<article class="bg-surface-container-low rounded-xl p-space-md sm:p-space-lg shadow-xl hover:shadow-2xl transition-all duration-200 group">
+<div class="flex flex-col sm:flex-row gap-space-md">
+<!-- Food Image Placeholder -->
+<div class="w-full sm:w-52 h-44 sm:h-auto rounded-lg overflow-hidden shrink-0 relative bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Wood-fired authentic Neapolitan style pizza with fresh mozzarella and basil leaves served on a rustic stone board in an upscale Italian bistro setting with soft glowing candles" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8lADUJhS7Ey5pQCj7-73_CwMC-yDn13Q6S5V_mozTk_IvCekuM5PLqzZeQqCbAf-CJKrRLL-lN5ufq_Ljjp2S9IwoTJptK3BWub3ZucblahazJI6vSptDyh95ngByCdN-KS3pvf13IvX8OoRjbkRwJxck9NodSZ5P6cu6JMkM1WOLmCOUlofT_OJbffZGOyKDVYkSwccL0fUvkeZ-6Gghrw7WeGPbCZsmPOrtlm8"/>
+<div class="absolute top-2 left-2 bg-surface-container-lowest/90 backdrop-blur-md px-2 py-0.5 rounded text-on-surface font-code-sm text-code-sm font-bold">
+              #2 Pick
+            </div>
+</div>
+<!-- Content Column -->
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-1.5">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background group-hover:text-primary transition-colors">Toscano</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">location_on</span>
+                      UB City &amp; Indiranagar
+                    </span>
+<span class="text-on-surface-variant text-xs">·</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">₹1,800 for two</span>
+</div>
+</div>
+<!-- Rating Pill -->
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-highest shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-headline-md text-title-sm text-on-surface font-bold">4.4</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">(8.9k)</span>
+</div>
+</div>
+<!-- Tags -->
+<div class="flex flex-wrap items-center gap-1.5 my-space-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Italian</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Wine Bar</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">European</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-code-sm text-code-sm text-tertiary">★ Top Tiramisu</span>
+</div>
+<!-- AI Rationale Container -->
+<div class="bg-surface-container rounded-lg p-space-sm sm:p-space-md mb-space-sm relative">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">psychology</span>
+<div class="flex-1">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-secondary font-medium block mb-0.5">Semantic Match Justification</span>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+                      Reliable Italian spot matching location and rating bar. Offers authentic wood-fired pizzas, relaxed family seating, and celebrated desserts.
+                    </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Details & CTAs -->
+<div class="flex items-center justify-between gap-space-md pt-space-xs mt-auto">
+<div class="hidden sm:flex items-center gap-3 font-code-sm text-code-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Al-fresco Patio</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Sommelier Onboard</span>
+</div>
+<div class="flex items-center gap-2 ml-auto w-full sm:w-auto">
+<a class="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors flex items-center justify-center gap-1.5" href="#">
+<span>View Zomato Menu</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Restaurant Card 3 -->
+<article class="bg-surface-container-low rounded-xl p-space-md sm:p-space-lg shadow-xl hover:shadow-2xl transition-all duration-200 group">
+<div class="flex flex-col sm:flex-row gap-space-md">
+<!-- Food Image Placeholder -->
+<div class="w-full sm:w-52 h-44 sm:h-auto rounded-lg overflow-hidden shrink-0 relative bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Classic Italian cafe dessert table with traditional espresso, slice of moist layered red velvet cake and crispy sourdough mini pizzas in a lush leafy villa courtyard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBupso66a52OyDdNZHHpwyLzh6mziGbqqKmHbGs2e1LzC5nQHRnQccrz-E2XWGyZvrCHuKIGkYXR3LXJ6_kJQdteE4XH4-6GLbxUdvRyAFAV3U5sDpRqIQxOi9GeNPRBiTyeKmXq42pw5tovDEmOSPxyo1Rpj78AAEiTcS7DfQ3czMo7Loqby_HwpCLZKOH8u84R0eKXH4I3RxxNNDxgL5YcmfG3ORi5GMeqGRiASg"/>
+<div class="absolute top-2 left-2 bg-surface-container-lowest/90 backdrop-blur-md px-2 py-0.5 rounded text-on-surface font-code-sm text-code-sm font-bold">
+              #3 Pick
+            </div>
+</div>
+<!-- Content Column -->
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-1.5">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background group-hover:text-primary transition-colors">Glen’s Bakehouse</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">location_on</span>
+                      Indiranagar 100ft Road
+                    </span>
+<span class="text-on-surface-variant text-xs">·</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">₹800 for two</span>
+</div>
+</div>
+<!-- Rating Pill -->
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-highest shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-headline-md text-title-sm text-on-surface font-bold">4.3</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">(11.5k)</span>
+</div>
+</div>
+<!-- Tags -->
+<div class="flex flex-wrap items-center gap-1.5 my-space-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Bakery</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Desserts</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">Italian Café</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-code-sm text-code-sm text-secondary">★ Best Budget</span>
+</div>
+<!-- AI Rationale Container -->
+<div class="bg-surface-container rounded-lg p-space-sm sm:p-space-md mb-space-sm relative">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">psychology</span>
+<div class="flex-1">
+<span class="font-code-sm text-code-sm uppercase tracking-wider text-secondary font-medium block mb-0.5">Semantic Match Justification</span>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+                      Lighter spend option if you want a casual stop nearby. Renowned sourdough pizzas and family-favorite red velvet pastries in a leafy Indiranagar villa setting.
+                    </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Details & CTAs -->
+<div class="flex items-center justify-between gap-space-md pt-space-xs mt-auto">
+<div class="hidden sm:flex items-center gap-3 font-code-sm text-code-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Garden Seating</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Takeaway Counter</span>
+</div>
+<div class="flex items-center gap-2 ml-auto w-full sm:w-auto">
+<a class="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors flex items-center justify-center gap-1.5" href="#">
+<span>View Zomato Menu</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- STATE 2: Fallback Mode Section (Hidden by default) -->
+<section class="hidden w-full flex-col transition-opacity duration-300" id="state-fallback">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-space-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-background">Strict Filter Results (Direct Sort)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Found 18 strict matches · Fallback to Zomato weighted rating algorithm</p>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-container/30 text-tertiary">
+<span class="material-symbols-outlined text-[16px]">sort</span>
+<span class="font-code-sm text-code-sm font-medium tracking-wide">Sorted by Rating (Non-AI)</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-low rounded-xl p-space-md mb-space-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-[24px]">info</span>
+<p class="font-body-sm text-body-sm text-on-surface leading-normal">
+        LLM service latency threshold exceeded (&gt;400ms). Displaying database-verified matches strictly ordered by normalized Zomato aggregate rating and vote count.
+      </p>
+</div>
+<!-- Fallback list -->
+<div class="space-y-space-md">
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center font-title-sm text-title-sm text-on-surface font-bold">1</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-on-background font-semibold">Truffles</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Koramangala · Italian, American · ₹1,200 for two</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md self-end sm:self-auto">
+<span class="font-title-sm text-title-sm text-secondary font-bold">★ 4.5</span>
+<a class="px-3 py-1.5 bg-surface-container-high rounded-lg text-on-surface font-label-sm text-label-sm" href="#">View Menu</a>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center font-title-sm text-title-sm text-on-surface font-bold">2</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-on-background font-semibold">Chianti</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Indiranagar · Authentic Italian · ₹1,700 for two</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md self-end sm:self-auto">
+<span class="font-title-sm text-title-sm text-secondary font-bold">★ 4.4</span>
+<a class="px-3 py-1.5 bg-surface-container-high rounded-lg text-on-surface font-label-sm text-label-sm" href="#">View Menu</a>
+</div>
+</div>
+</div>
+</section>
+<!-- STATE 3: Loading Skeleton (Hidden by default) -->
+<section class="hidden w-full flex-col animate-pulse transition-opacity duration-300" id="state-loading">
+<div class="flex justify-between items-end mb-space-md">
+<div class="space-y-2">
+<div class="h-6 w-64 bg-surface-container-high rounded"></div>
+<div class="h-4 w-40 bg-surface-container rounded"></div>
+</div>
+<div class="h-7 w-32 bg-surface-container-high rounded-full"></div>
+</div>
+<div class="h-20 w-full bg-surface-container-low rounded-xl mb-space-lg"></div>
+<div class="space-y-space-md">
+<div class="h-48 w-full bg-surface-container-low rounded-xl p-space-md flex gap-space-md">
+<div class="w-48 h-full bg-surface-container rounded-lg hidden sm:block"></div>
+<div class="flex-1 space-y-3">
+<div class="h-6 w-1/3 bg-surface-container rounded"></div>
+<div class="h-4 w-1/4 bg-surface-container rounded"></div>
+<div class="h-16 w-full bg-surface-container rounded-lg"></div>
+</div>
+</div>
+<div class="h-48 w-full bg-surface-container-low rounded-xl p-space-md flex gap-space-md">
+<div class="w-48 h-full bg-surface-container rounded-lg hidden sm:block"></div>
+<div class="flex-1 space-y-3">
+<div class="h-6 w-1/3 bg-surface-container rounded"></div>
+<div class="h-4 w-1/4 bg-surface-container rounded"></div>
+<div class="h-16 w-full bg-surface-container rounded-lg"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- STATE 4: Empty State (Hidden by default) -->
+<section class="hidden w-full flex-col items-center justify-center py-space-2xl text-center transition-opacity duration-300" id="state-empty">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[32px] text-on-surface-variant">search_off</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-background mb-1">No restaurants match all criteria</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-space-lg">
+      No Italian places under ₹800 with &gt;4.6 rating found in Indiranagar. Try loosening your rating bar or adjusting budget tier.
+    </p>
+<div class="flex flex-wrap items-center justify-center gap-2">
+<button class="px-4 py-2 bg-surface-container-high hover:bg-surface-bright rounded-lg font-label-sm text-label-sm text-on-surface" onclick="document.querySelector('select').selectedIndex = 0; switchState('ai');">Expand to all Bangalore</button>
+<button class="px-4 py-2 bg-primary-container text-on-surface rounded-lg font-label-sm text-label-sm" onclick="switchState('ai');">Reset Rating to 3.8+</button>
+</div>
+</section>
+<!-- STATE 5: Error State (Hidden by default) -->
+<section class="hidden w-full flex-col transition-opacity duration-300" id="state-error">
+<div class="bg-error-container/20 border-l-4 border-error rounded-xl p-space-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<span class="material-symbols-outlined text-error text-[28px] mt-0.5">warning</span>
+<div>
+<h3 class="font-title-sm text-title-sm text-on-surface font-semibold">Semantic Pipeline Timeout</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Unable to connect to Llama reranking microservice at <code class="font-code-sm text-code-sm text-secondary">cluster-blr-01.zomato.internal</code>.
+          </p>
+</div>
+</div>
+<button class="px-4 py-2 bg-error text-on-error font-label-md text-label-md rounded-lg shrink-0" onclick="switchState('ai')">
+        Retry Inference
+      </button>
+</div>
+</section>
+<!-- Script for preview interaction -->
+<script>
+    function switchState(stateName) {
+      const states = ['ai', 'fallback', 'loading', 'empty', 'error'];
+      states.forEach(st => {
+        const el = document.getElementById('state-' + st);
+        const btn = document.getElementById('btn-state-' + st);
+        if (el) el.classList.add('hidden');
+        if (btn) {
+          btn.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+          btn.classList.add('bg-surface-container-highest', 'text-on-surface-variant');
+        }
+      });
+
+      const activeEl = document.getElementById('state-' + stateName);
+      const activeBtn = document.getElementById('btn-state-' + stateName);
+      if (activeEl) activeEl.classList.remove('hidden');
+      if (activeBtn) {
+        activeBtn.classList.add('bg-secondary-container', 'text-on-secondary-container');
+        activeBtn.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+      }
+    }
+  </script>
+</div></div></main><footer class="relative z-10 w-full bg-surface-container-lowest/90 py-space-lg shadow-[0_-1px_8px_rgba(0,0,0,0.3)] mt-auto"><div class="max-w-[980px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-space-sm text-center sm:text-left"><p class="font-body-sm text-body-sm text-on-surface-variant">Powered by Zomato Bangalore Dataset &amp; LLM Reranking · Strict filter matching prior to semantic ranking</p><div class="flex items-center gap-space-md shrink-0"><span class="font-code-sm text-code-sm text-secondary">v2.4-neural</span></div></div></footer></body></html>
