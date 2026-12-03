@@ -49,7 +49,7 @@ def create_app(
             "Phase 4: Vite React UI for preference → hard filters → Groq ranking "
             "(falls back to rating sort if LLM is off or fails)."
         ),
-        version="0.5.0",
+        version="0.5.1",
         lifespan=lifespan,
     )
 
