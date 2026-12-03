@@ -68,12 +68,17 @@ def test_returns_capped_sorted_candidates() -> None:
     assert result.message is None
 
 
-def test_respects_explicit_top_k_and_caps_to_max_candidates() -> None:
+def test_respects_explicit_top_k_and_caps_to_max_results() -> None:
     restaurants = [
         _restaurant(id=str(i), name=f"R{i}", rating=4.0 + (i * 0.01), votes=i)
         for i in range(10)
     ]
-    service = _service(restaurants, default_top_k=5, max_candidates=3)
+    service = RecommendationService(
+        RestaurantRepository(restaurants),
+        default_top_k=5,
+        max_candidates=3,
+        max_results=4,
+    )
     prefs = UserPreferences(
         location="Banashankari",
         budget=BudgetBand.MEDIUM,
@@ -81,13 +86,28 @@ def test_respects_explicit_top_k_and_caps_to_max_candidates() -> None:
         min_rating=4.0,
         top_k=10,
     )
-    # Without an LLM client, recommend() uses heuristic fallback (still capped).
+    # Without an LLM client, recommend() uses heuristic fallback (capped by max_results).
     result = service.recommend(prefs)
     assert result.mode == "fallback"
-    assert result.top_k == 3
-    assert result.returned == 3
+    assert result.top_k == 4
+    assert result.returned == 4
     assert result.total_matches == 10
-    assert len(result.recommendations) == 3
+    assert len(result.recommendations) == 4
+
+
+def test_max_candidates_does_not_limit_results() -> None:
+    restaurants = [_restaurant(id=str(i), name=f"R{i}", votes=i) for i in range(30)]
+    service = _service(restaurants, default_top_k=5, max_candidates=3)
+    prefs = UserPreferences(
+        location="Banashankari",
+        budget=BudgetBand.MEDIUM,
+        cuisine="Italian",
+        min_rating=4.0,
+        top_k=25,
+    )
+    result = service.recommend(prefs)
+    assert result.returned == 25
+    assert [r.rank for r in result.recommendations] == list(range(1, 26))
 
 
 def test_empty_and_overconstrained_preferences() -> None:

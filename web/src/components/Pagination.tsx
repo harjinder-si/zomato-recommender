@@ -1,0 +1,71 @@
+interface PaginationProps {
+  page: number;
+  pageCount: number;
+  onPageChange: (page: number) => void;
+}
+
+/** Compact page list: 1 … 4 5 6 … 10 */
+function pageItems(page: number, pageCount: number): Array<number | "gap"> {
+  if (pageCount <= 7) {
+    return Array.from({ length: pageCount }, (_, i) => i + 1);
+  }
+  const items: Array<number | "gap"> = [1];
+  const start = Math.max(2, page - 1);
+  const end = Math.min(pageCount - 1, page + 1);
+  if (start > 2) items.push("gap");
+  for (let p = start; p <= end; p += 1) items.push(p);
+  if (end < pageCount - 1) items.push("gap");
+  items.push(pageCount);
+  return items;
+}
+
+export function Pagination({ page, pageCount, onPageChange }: PaginationProps) {
+  if (pageCount <= 1) return null;
+
+  return (
+    <nav className="pagination" aria-label="Results pages">
+      <button
+        type="button"
+        className="page-btn"
+        onClick={() => onPageChange(page - 1)}
+        disabled={page <= 1}
+        aria-label="Previous page"
+      >
+        <span className="material-symbols-outlined" aria-hidden="true">
+          chevron_left
+        </span>
+      </button>
+
+      {pageItems(page, pageCount).map((item, index) =>
+        item === "gap" ? (
+          <span key={`gap-${index}`} className="page-gap" aria-hidden="true">
+            …
+          </span>
+        ) : (
+          <button
+            key={item}
+            type="button"
+            className={`page-btn${item === page ? " active" : ""}`}
+            onClick={() => onPageChange(item)}
+            aria-label={`Page ${item}`}
+            aria-current={item === page ? "page" : undefined}
+          >
+            {item}
+          </button>
+        ),
+      )}
+
+      <button
+        type="button"
+        className="page-btn"
+        onClick={() => onPageChange(page + 1)}
+        disabled={page >= pageCount}
+        aria-label="Next page"
+      >
+        <span className="material-symbols-outlined" aria-hidden="true">
+          chevron_right
+        </span>
+      </button>
+    </nav>
+  );
+}

@@ -48,6 +48,7 @@ class RecommendationService:
         *,
         default_top_k: int = 5,
         max_candidates: int = 20,
+        max_results: int = 100,
         llm_enabled: bool = False,
         llm_client: LlmClient | None = None,
         prompt_builder: PromptBuilder | None = None,
@@ -58,9 +59,12 @@ class RecommendationService:
             raise ValueError("default_top_k must be >= 1")
         if max_candidates < 1:
             raise ValueError("max_candidates must be >= 1")
+        if max_results < 1:
+            raise ValueError("max_results must be >= 1")
         self._repository = repository
         self._default_top_k = default_top_k
         self._max_candidates = max_candidates
+        self._max_results = max_results
         self._llm_enabled = llm_enabled
         self._llm_client = llm_client
         self._prompt_builder = prompt_builder
@@ -71,7 +75,7 @@ class RecommendationService:
         requested = (
             preferences.top_k if preferences.top_k is not None else self._default_top_k
         )
-        return max(1, min(requested, self._max_candidates))
+        return max(1, min(requested, self._max_results))
 
     def list_locations(self) -> list[str]:
         return self._repository.list_locations()
@@ -132,8 +136,11 @@ class RecommendationService:
         assert self._llm_client is not None
         assert self._prompt_builder is not None
 
+        # The LLM only ranks the best `max_candidates`; anything beyond that
+        # (when more results are requested) follows in dataset order.
+        llm_top_k = min(top_k, len(llm_pool))
         system, user = self._prompt_builder.build(
-            preferences, llm_pool, top_k=top_k
+            preferences, llm_pool, top_k=llm_top_k
         )
         try:
             raw = self._llm_client.generate(system=system, user=user)
@@ -141,7 +148,10 @@ class RecommendationService:
                 raw, llm_pool, system=system, user=user
             )
             recommendations, summary = self._assembler.assemble(
-                parsed, llm_pool, top_k=top_k
+                parsed, llm_pool, top_k=llm_top_k
+            )
+            recommendations = self._assembler.extend(
+                recommendations, matches, top_k=top_k
             )
             if not recommendations:
                 return self._fallback_result(
@@ -202,7 +212,7 @@ class RecommendationService:
         message: str | None,
     ) -> RecommendationResult:
         recommendations = self._assembler.assemble_heuristic(
-            llm_pool,
+            matches,
             top_k=top_k,
             explanation=FALLBACK_EXPLANATION if message else None,
         )

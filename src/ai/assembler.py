@@ -25,6 +25,8 @@ class RecommendationAssembler:
             restaurant = by_id.get(item.id)
             if restaurant is None:
                 continue
+            if any(r.id == restaurant.id for r in recommendations):
+                continue
             recommendations.append(
                 RankedRecommendation(
                     id=restaurant.id,
@@ -61,6 +63,37 @@ class RecommendationAssembler:
             )
 
         return recommendations, parsed.summary
+
+    def extend(
+        self,
+        recommendations: list[RankedRecommendation],
+        restaurants: list[Restaurant],
+        *,
+        top_k: int,
+    ) -> list[RankedRecommendation]:
+        """Append unranked restaurants (dataset order, no explanation) up to top_k."""
+        result = list(recommendations)
+        used = {r.id for r in result}
+        for restaurant in restaurants:
+            if len(result) >= top_k:
+                break
+            if restaurant.id in used:
+                continue
+            used.add(restaurant.id)
+            result.append(
+                RankedRecommendation(
+                    id=restaurant.id,
+                    name=restaurant.name,
+                    location=restaurant.location,
+                    cuisines=list(restaurant.cuisines),
+                    rating=restaurant.rating,
+                    cost_for_two=restaurant.cost_for_two,
+                    budget_band=restaurant.budget_band,
+                    rank=len(result) + 1,
+                    explanation=None,
+                )
+            )
+        return result
 
     def assemble_heuristic(
         self,

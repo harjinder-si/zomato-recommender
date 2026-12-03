@@ -2,6 +2,9 @@ import type { FormEvent, ReactNode } from "react";
 
 import type { BudgetBand, UserPreferences } from "../api/types";
 
+/** Most results one search may request; the UI shows them 10 per page. */
+export const MAX_RESULTS = 100;
+
 export interface PreferenceFormState {
   location: string;
   cuisine: string;
@@ -43,8 +46,10 @@ export function PreferenceForm({
     const cuisine = values.cuisine.trim();
     if (cuisine) payload.cuisine = cuisine;
 
-    const topKRaw = values.top_k.trim();
-    if (topKRaw) payload.top_k = Number(topKRaw);
+    const topK = Math.round(Number(values.top_k.trim()));
+    if (values.top_k.trim() && Number.isFinite(topK)) {
+      payload.top_k = Math.min(MAX_RESULTS, Math.max(1, topK));
+    }
 
     const extra = values.additional_preferences.trim();
     if (extra) payload.additional_preferences = extra;
@@ -192,10 +197,22 @@ export function PreferenceForm({
                 name="top_k"
                 type="number"
                 min={1}
-                max={100}
-                placeholder="Default from config"
+                max={MAX_RESULTS}
+                step={1}
+                inputMode="numeric"
+                placeholder={`1–${MAX_RESULTS} · shown 10 per page`}
                 value={values.top_k}
                 onChange={(e) => onChange({ top_k: e.target.value })}
+                onBlur={() => {
+                  const raw = values.top_k.trim();
+                  if (!raw) return;
+                  const n = Math.round(Number(raw));
+                  onChange({
+                    top_k: Number.isFinite(n)
+                      ? String(Math.min(MAX_RESULTS, Math.max(1, n)))
+                      : "",
+                  });
+                }}
               />
             </div>
           </label>

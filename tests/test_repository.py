@@ -57,24 +57,46 @@ def test_find_matching_all_filters() -> None:
     assert [m.id for m in matches] == ["1"]
 
 
-def test_location_matches_address_city() -> None:
+def _loc_prefs(location: str) -> UserPreferences:
+    return UserPreferences(
+        location=location, budget=BudgetBand.MEDIUM, cuisine=None, min_rating=4.0
+    )
+
+
+def test_location_ignores_city_and_address() -> None:
+    """A Koramangala restaurant listed under city=BTM must not match a BTM search."""
     repo = RestaurantRepository(
         [
-            _restaurant(
-                id="10",
-                location="Koramangala",
-                city="Koramangala",
-                address="Koramangala, Bangalore",
-            )
+            _restaurant(id="1", name="In BTM", location="BTM", city="BTM",
+                        address="1, BTM, Bangalore"),
+            _restaurant(id="2", name="In Koramangala", location="Koramangala 5th Block",
+                        city="BTM", address="2, Near BTM Lake, Bangalore"),
         ]
     )
-    prefs = UserPreferences(
-        location="Bangalore",
-        budget=BudgetBand.MEDIUM,
-        cuisine="Italian",
-        min_rating=4.0,
+    assert [m.id for m in repo.find_matching(_loc_prefs("BTM"))] == ["1"]
+    assert repo.find_matching(_loc_prefs("Bangalore")) == []
+
+
+def test_exact_location_does_not_include_sub_areas() -> None:
+    repo = RestaurantRepository(
+        [
+            _restaurant(id="1", name="A", location="Koramangala"),
+            _restaurant(id="2", name="B", location="Koramangala 5th Block"),
+        ]
     )
-    assert len(repo.find_matching(prefs)) == 1
+    assert [m.id for m in repo.find_matching(_loc_prefs("koramangala"))] == ["1"]
+    assert [m.id for m in repo.find_matching(_loc_prefs("Koramangala 5th Block"))] == ["2"]
+
+
+def test_free_text_location_falls_back_to_substring() -> None:
+    repo = RestaurantRepository(
+        [
+            _restaurant(id="1", name="A", location="Koramangala 5th Block"),
+            _restaurant(id="2", name="B", location="Koramangala 6th Block"),
+            _restaurant(id="3", name="C", location="Jayanagar"),
+        ]
+    )
+    assert {m.id for m in repo.find_matching(_loc_prefs("Koramangala"))} == {"1", "2"}
 
 
 def test_empty_results_do_not_crash() -> None:

@@ -6,7 +6,8 @@ dataset:
   cache_dir: data/cache
 
 recommendation:
-  max_candidates: 20
+  max_candidates: 20   # restaurants sent to the LLM for ranking
+  max_results: 100     # most results one request may return
   default_top_k: 5
 
 budget:
@@ -21,7 +22,7 @@ llm:
   model: openai/gpt-oss-20b
   base_url: https://api.groq.com/openai/v1
   temperature: 0.3
-  max_tokens: 1024
+  max_tokens: 4096
   timeout_seconds: 30
 
 prompt:

@@ -73,6 +73,7 @@ def create_app(
             "llm_api_key_set": bool(runtime.resolved_llm_api_key),
             "default_top_k": runtime.default_top_k,
             "max_candidates": runtime.max_candidates,
+            "max_results": runtime.max_results,
         }
 
     @app.get("/api/meta")

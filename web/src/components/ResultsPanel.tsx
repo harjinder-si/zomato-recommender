@@ -1,10 +1,13 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { RecommendationResult } from "../api/types";
 import { EmptyState } from "./EmptyState";
 import { ErrorState } from "./ErrorState";
 import { LoadingSkeleton } from "./LoadingSkeleton";
+import { Pagination } from "./Pagination";
 import { RestaurantCard } from "./RestaurantCard";
+
+export const PAGE_SIZE = 10;
 
 export type ResultsView =
   | { kind: "idle" }
@@ -19,6 +22,14 @@ interface ResultsPanelProps {
 
 export function ResultsPanel({ view }: ResultsPanelProps) {
   const panelRef = useRef<HTMLElement>(null);
+  // Page is tied to the result set it was chosen for, so a new search
+  // (new data object) naturally starts on page 1.
+  const resultKey = view.kind === "success" ? view.data : null;
+  const [pageState, setPageState] = useState<{
+    key: RecommendationResult | null;
+    page: number;
+  }>({ key: null, page: 1 });
+  const page = pageState.key === resultKey ? pageState.page : 1;
 
   useEffect(() => {
     if (
@@ -31,6 +42,20 @@ export function ResultsPanel({ view }: ResultsPanelProps) {
   }, [view]);
 
   if (view.kind === "idle") return null;
+
+  const items = view.kind === "success" ? view.data.recommendations : [];
+  const pageCount = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const firstIndex = (currentPage - 1) * PAGE_SIZE;
+  const pageItems = items.slice(firstIndex, firstIndex + PAGE_SIZE);
+
+  function goToPage(next: number) {
+    setPageState({
+      key: resultKey,
+      page: Math.min(Math.max(1, next), pageCount),
+    });
+    panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   const title =
     view.kind === "empty"
@@ -58,7 +83,8 @@ export function ResultsPanel({ view }: ResultsPanelProps) {
           {view.kind === "success" ? (
             <p className="results-meta">
               Found <strong>{view.data.total_matches} strict matches</strong>
-              {" · "}Showing top {view.data.returned}
+              {" · "}Showing {firstIndex + 1}–{firstIndex + pageItems.length} of{" "}
+              {view.data.returned}
             </p>
           ) : null}
         </div>
@@ -110,11 +136,18 @@ export function ResultsPanel({ view }: ResultsPanelProps) {
       ) : null}
 
       {view.kind === "success" && successMode ? (
-        <div className="results">
-          {view.data.recommendations.map((item) => (
-            <RestaurantCard key={item.id} item={item} mode={successMode} />
-          ))}
-        </div>
+        <>
+          <div className="results">
+            {pageItems.map((item) => (
+              <RestaurantCard key={item.id} item={item} mode={successMode} />
+            ))}
+          </div>
+          <Pagination
+            page={currentPage}
+            pageCount={pageCount}
+            onPageChange={goToPage}
+          />
+        </>
       ) : null}
     </section>
   );

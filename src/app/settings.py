@@ -42,6 +42,7 @@ def _flattened_defaults() -> dict[str, Any]:
         "dataset_cache_dir": dataset.get("cache_dir"),
         "max_candidates": recommendation.get("max_candidates"),
         "default_top_k": recommendation.get("default_top_k"),
+        "max_results": recommendation.get("max_results"),
         "budget_low_max": budget.get("low_max"),
         "budget_medium_max": budget.get("medium_max"),
         "llm_enabled": llm.get("enabled"),
@@ -89,7 +90,10 @@ class Settings(BaseSettings):
     dataset_cache_dir: str = Field(default="data/cache")
 
     # Recommendation caps
+    # max_candidates = how many restaurants the LLM ranks; max_results = most
+    # restaurants a single response may return (extras follow in rating order).
     max_candidates: int = Field(default=20, ge=1)
+    max_results: int = Field(default=100, ge=1)
     default_top_k: int = Field(default=5, ge=1)
 
     # Budget thresholds (cost_for_two)
@@ -106,7 +110,7 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("LLM_API_KEY", "GROQ_API_KEY", "llm_api_key"),
     )
     llm_temperature: float = Field(default=0.3, ge=0.0, le=2.0)
-    llm_max_tokens: int = Field(default=1024, ge=1)
+    llm_max_tokens: int = Field(default=4096, ge=1)
     llm_timeout_seconds: int = Field(default=30, ge=1)
 
     # Prompt
@@ -179,6 +183,7 @@ class Settings(BaseSettings):
             "hf_dataset_id": self.hf_dataset_id,
             "dataset_cache_dir": str(self.dataset_cache_path),
             "max_candidates": self.max_candidates,
+            "max_results": self.max_results,
             "default_top_k": self.default_top_k,
             "budget_low_max": self.budget_low_max,
             "budget_medium_max": self.budget_medium_max,

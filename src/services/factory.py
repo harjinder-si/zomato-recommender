@@ -63,6 +63,7 @@ def build_recommendation_service(
         repo,
         default_top_k=cfg.default_top_k,
         max_candidates=cfg.max_candidates,
+        max_results=cfg.max_results,
         llm_enabled=cfg.llm_enabled and client is not None,
         llm_client=client,
         prompt_builder=prompt_builder,
